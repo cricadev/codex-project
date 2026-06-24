@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    min-height: 100%;
+    background: #f6f7fb;
+  }
+
+  html.dark {
+    background: #050816;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    @apply font-sans antialiased text-slate-950 dark:text-slate-100;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-slate-200/80 bg-white/78 shadow-2xl shadow-slate-200/70 backdrop-blur-xl dark:border-cyan-300/20 dark:bg-slate-950/58 dark:shadow-cyan-950/30;
+  }
+
+  .neon-line {
+    @apply h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-slate-300/80 bg-white/80 px-4 py-3 text-sm font-semibold text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-400/15 dark:border-cyan-300/20 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-300 dark:focus:ring-cyan-300/15;
+  }
+
+  .icon-button {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-300/80 bg-white/80 text-slate-800 transition hover:border-cyan-400 hover:text-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-400/20 dark:border-cyan-300/20 dark:bg-slate-950/70 dark:text-slate-100 dark:hover:border-cyan-300 dark:hover:text-cyan-200;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-cyan-500 px-5 py-3 text-sm font-extrabold uppercase tracking-[0.18em] text-slate-950 shadow-neon transition hover:bg-cyan-300 focus:outline-none focus:ring-4 focus:ring-cyan-300/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .danger-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-md border border-rose-300/70 bg-rose-500/10 text-rose-600 transition hover:bg-rose-500 hover:text-white focus:outline-none focus:ring-4 focus:ring-rose-400/20 dark:border-rose-300/30 dark:text-rose-200;
+  }
+}
